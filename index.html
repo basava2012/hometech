@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<!-- saved from url=(0037)http://localhost/project%20Hometech/# -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOMETECH - Welcome</title>
+    <link rel="stylesheet" type="text/css" href="./index_files/style.css">
+    <link href="./index_files/bootstrap.min.css" rel="stylesheet">
+    <script src="./index_files/bootstrap.bundle.min.js.download"></script>
+    <style>
+      /* Modern Header & Navigation Styles */
+      .modern-header {
+        background: #2874f0;
+        box-shadow: 0 2px 12px rgba(40,116,240,0.08);
+        padding: 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+      .header-container {
+        max-width: 100vw;
+        width: 100%;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 0 2vw;
+        min-height: 72px;
+      }
+      .brand-name {
+        font-size: 2.1rem;
+        font-weight: 700;
+        color: #fff;
+        text-decoration: none;
+        letter-spacing: 1px;
+        margin-right: 32px;
+      }
+      .main-navigation {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 2vw;
+        position: relative;
+      }
+      .nav-items {
+        display: flex;
+        align-items: center;
+        gap: 1.5vw;
+        margin: 0;
+        list-style: none;
+        padding: 0;
+      }
+      .nav-items li a {
+        color: #fff;
+        font-size: 1.08rem;
+        font-weight: 500;
+        text-decoration: none;
+        padding: 8px 18px;
+        border-radius: 6px;
+        transition: background 0.18s, color 0.18s;
+      }
+      .nav-items li a:hover, .nav-items li.active a {
+        background: #fff;
+        color: #2874f0;
+      }
+      .nav-dropdown {
+        position: relative;
+      }
+      .nav-dropdown > a {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .nav-dropdown-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: #2874f0;
+        border-radius: 10px;
+        box-shadow: 0 4px 24px rgba(40,116,240,0.13);
+        min-width: 210px;
+        z-index: 9999;
+        margin-top: 8px;
+        padding: 10px 0;
+        border: 1px solid #fff;
+        animation: fadeIn 0.2s;
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.22s cubic-bezier(.4,1.7,.6,.97);
+      }
+      .nav-dropdown:hover .nav-dropdown-menu {
+        display: block;
+        opacity: 1;
+        pointer-events: auto;
+        box-shadow: 0 12px 32px rgba(40,116,240,0.18);
+        transform: scale(1.04);
+      }
+      .nav-dropdown-menu .dropdown-item {
+        display: flex;
+        align-items: center;
+        padding: 12px 22px;
+        color: #fff;
+        font-weight: 500;
+        font-size: 1.08rem;
+        text-decoration: none;
+        background: none;
+        border: none;
+        transition: background 0.18s, color 0.18s;
+      }
+      .nav-dropdown-menu .dropdown-item:hover {
+        background: #fff;
+        color: #000;
+        border-radius: 6px;
+      }
+      .nav-dropdown-menu img {
+        margin-right: 12px;
+        width: 26px;
+        height: 26px;
+      }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-left: auto;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+      }
+      .nav-greeting {
+        font-size: 1.05rem;
+        color: #fff;
+        font-weight: 500;
+        margin-right: 8px;
+        white-space: nowrap;
+      }
+      .nav-logout img, .nav-actions img {
+        vertical-align: middle;
+        border-radius: 50%;
+        transition: box-shadow 0.18s;
+        background: #fff;
+        padding: 2px;
+      }
+      .nav-logout img:hover, .nav-actions img:hover {
+        box-shadow: 0 2px 8px rgba(40,116,240,0.18);
+        background: #2874f0;
+      }
+      @media (max-width: 900px) {
+        .header-container, .main-navigation, .nav-items, .brand-section, .Products, .Companies, .site-footer, .footer-container {
+          padding: 0 1vw;
+          gap: 1vw;
+        }
+        .header-container {
+          flex-direction: column;
+          align-items: stretch;
+          min-height: 56px;
+        }
+        .main-navigation {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 8px;
+        }
+        .nav-items {
+          flex-direction: column;
+          gap: 8px;
+        }
+        .nav-actions {
+          justify-content: flex-end;
+          flex-direction: row;
+          gap: 10px;
+        }
+      }
+      @media (max-width: 600px) {
+        .header-container, .main-navigation, .nav-items, .brand-section, .Products, .Companies, .site-footer, .footer-container {
+          padding: 0 0.5vw;
+          gap: 0.5vw;
+        }
+        .header-container {
+          flex-direction: column;
+          align-items: stretch;
+          min-height: 44px;
+        }
+        .main-navigation {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 6px;
+        }
+        .nav-items {
+          flex-direction: column;
+          gap: 6px;
+        }
+        .nav-actions {
+          flex-direction: row;
+          gap: 8px;
+        }
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    </style>
+</head>
+<body> 
+<!-- Sleek Modern Header -->
+<header class="modern-header">
+  <div class="header-container">
+    <a href="http://localhost/project%20Hometech/index.php" class="brand-name">HOMETECH</a>
+    <nav class="main-navigation">
+      <ul class="nav-items">
+        <li><a href="http://localhost/project%20Hometech/index.php">Home</a></li>
+        <li><a href="http://localhost/project%20Hometech/products.php">Explore</a></li>
+        <li class="nav-dropdown">
+          <a href="http://localhost/project%20Hometech/#">Products <span style="font-size:1.1em;vertical-align:middle;">▾</span></a>
+          <div class="nav-dropdown-menu">
+<a class="dropdown-item" href="http://localhost/project%20Hometech/products.php?category=Micro+Waves" title="Images/micro-waves.png"><img src="./index_files/micro-waves.png" style="width:22px;height:22px;margin-right:10px;vertical-align:middle;">Micro Waves</a><a class="dropdown-item" href="http://localhost/project%20Hometech/products.php?category=Washing+Machines" title="Images/washing-machines.png"><img src="./index_files/washing-machines.png" style="width:22px;height:22px;margin-right:10px;vertical-align:middle;">Washing Machines</a><a class="dropdown-item" href="http://localhost/project%20Hometech/products.php?category=Television" title="Images/television.png"><img src="./index_files/television.png" style="width:22px;height:22px;margin-right:10px;vertical-align:middle;">Television</a><a class="dropdown-item" href="http://localhost/project%20Hometech/products.php?category=Air+Purifier" title="Images/air-purifier.png"><img src="./index_files/air-purifier.png" style="width:22px;height:22px;margin-right:10px;vertical-align:middle;">Air Purifier</a><a class="dropdown-item" href="http://localhost/project%20Hometech/products.php?category=Refrigerator" title="Images/refrigerator.png"><img src="./index_files/refrigerator.png" style="width:22px;height:22px;margin-right:10px;vertical-align:middle;">Refrigerator</a><a class="dropdown-item" href="http://localhost/project%20Hometech/products.php?category=Air+Conditioner" title="Images/air-conditioner.png"><img src="./index_files/air-conditioner.png" style="width:22px;height:22px;margin-right:10px;vertical-align:middle;">Air Conditioner</a><a class="dropdown-item" href="http://localhost/project%20Hometech/products.php?category=Vacuum+Cleaner" title="Images/vacuum-cleaner.png"><img src="./index_files/vacuum-cleaner.png" style="width:22px;height:22px;margin-right:10px;vertical-align:middle;">Vacuum Cleaner</a>          </div>
+        </li>
+        <li><a href="http://localhost/project%20Hometech/deals.php">Deals</a></li>
+        <li><a href="http://localhost/project%20Hometech/services.php">Services</a></li>
+        <li><a href="http://localhost/project%20Hometech/contact.php">Contact</a></li>
+      </ul>
+      <form method="get" action="http://localhost/project%20Hometech/products.php" style="display:flex;align-items:center;margin-left:18px;min-width:180px;max-width:220px;">
+        <input type="text" name="search" class="search-bar" placeholder="Search..." value="" style="width:120px;font-size:0.98rem;padding:7px 10px;margin-right:6px;border-radius:6px;" fdprocessedid="va9k1o">
+      </form>
+    </nav>
+    <div class="nav-actions">
+      <a href="http://localhost/project%20Hometech/cart.php"><img src="./index_files/shopping-bag.png" alt="Cart" style="width:32px;height:32px;"></a>
+              <a href="http://localhost/project%20Hometech/signin.php"><img src="./index_files/user.png" alt="User" style="width:32px;height:32px;"></a>
+          </div>
+  </div>
+</header>
+<main>
+
+    <div class="Promotion">
+      <img src="./index_files/lg-banne3.webp">
+    </div>
+    <!--Carousel-->
+    <div id="carouselExampleControls" class="carousel carousel-dark slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="./index_files/IFB-Vendor-Banner.jpeg" class="d-block w-100" alt="...">
+          </div>
+          <div class="carousel-item">
+            <img src="./index_files/Whirlpool-V-Banner.jpg" class="d-block w-100" alt="...">
+          </div>
+          <div class="carousel-item">
+            <img src="./index_files/vendor-banner-template-3.jpg" class="d-block w-100" alt="...">
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev" fdprocessedid="h7fkuz">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next" fdprocessedid="fbdzbr">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <!--Companies-->
+    <div class="Companies">
+      <div class="Brand-Page">
+        <a href="http://localhost/project%20Hometech/Samsung.html"><img src="./index_files/samsung-seeklogo.png"></a>
+      </div>
+      <div class="Brand-Page">
+        <a href="http://localhost/project%20Hometech/LG.html"><img src="./index_files/lg-electronics-seeklogo.png"></a>
+      </div>
+      <div class="Brand-Page">
+        <a href="http://localhost/project%20Hometech/Bosch.html"><img src="./index_files/bosch-seeklogo.png"></a>
+      </div>
+      <div class="Brand-Page">
+        <a href="http://localhost/project%20Hometech/whirpool.html"><img src="./index_files/whirpool-seeklogo.png"></a>
+      </div>
+      <div class="Brand-Page">
+        <a href="http://localhost/project%20Hometech/IFB.html"><img src="./index_files/ifb-logo-png_seeklogo-311671.png"></a>
+      </div>
+      <div class="Brand-Page">
+        <a href="http://localhost/project%20Hometech/Voltas.html"><img src="./index_files/voltas-logo_brandlogos.net_rmdfr.png"></a>
+      </div>
+    </div>
+
+<!--Product Cards-->
+<div class="brand-section"><h2>BEST SELLERS</h2></div>
+<div class="Products">
+            <a href="http://localhost/project%20Hometech/product-details.php?id=prod_68777857ccf176.79961163" class="Product-Card">
+        <div class="Product-Image">
+          <img src="./index_files/thum-1600x1062.jpeg" alt="LG 5 Star (1.5) Split AC, Art Cool, Energy Manager+, HimClean, AI+ Dual Inverter, ThinQ™ (Wi-Fi), 5.0 kW, 2025 Model">
+        </div>
+        <div class="Content">
+          <p>LG 5 Star (1.5) Split AC, Art Cool, Energy Manager+, HimClean, AI+ Dual Inverter, ThinQ™ (Wi-Fi), 5.0 kW, 2025 Model</p>
+        </div>
+      </a>
+          <a href="http://localhost/project%20Hometech/product-details.php?id=prod_686e3b46229296.80245584" class="Product-Card">
+        <div class="Product-Image">
+          <img src="./index_files/MCSA02032222_BEL550MS0_CompactOven_Bosch_STP_def.webp" alt="Series 4 Built-In Microwave with grill 59 x 38 cm Stainless steel">
+        </div>
+        <div class="Content">
+          <p>Series 4 Built-In Microwave with grill 59 x 38 cm Stainless steel</p>
+        </div>
+      </a>
+          <a href="http://localhost/project%20Hometech/product-details.php?id=prod_68768d39cfaa31.56364786" class="Product-Card">
+        <div class="Product-Image">
+          <img src="./index_files/1_2_.webp" alt="IFB Executive Plus BXN 1114KH Front Load Washing Machine 11 kg | 1400 rpm | Black VCM">
+        </div>
+        <div class="Content">
+          <p>IFB Executive Plus BXN 1114KH Front Load Washing Machine 11 kg | 1400 rpm | Black VCM</p>
+        </div>
+      </a>
+          <a href="http://localhost/project%20Hometech/product-details.php?id=prod_687777b59e3906.13641116" class="Product-Card">
+        <div class="Product-Image">
+          <img src="./index_files/thum-1600x1062(1).jpeg" alt="LG 398L, 3 Star, Smart Inverter Compressor, Convertible, Wi-Fi, Door Cooling™, Shiny Steel Finish, Frost-Free Double Door Refrigerator">
+        </div>
+        <div class="Content">
+          <p>LG 398L, 3 Star, Smart Inverter Compressor, Convertible, Wi-Fi, Door Cooling™, Shiny Steel Finish, Frost-Free Double Door Refrigerator</p>
+        </div>
+      </a>
+      </div>
+
+</main>
+<footer class="site-footer" style="background:#f8f9fa;padding:40px 0;color:#333;border-top:1px solid #e9ecef;">
+  <div class="container" style="max-width:1200px;margin:0 auto;padding:0 15px;">
+    <div class="row">
+      <div class="col-md-4">
+        <h5 style="font-weight:600;">About HOMETECH</h5>
+        <p style="font-size:0.9rem;line-height:1.6;">Your one-stop shop for the latest and greatest in home technology. We are committed to bringing you innovative products with the best service.</p>
+      </div>
+      <div class="col-md-2">
+        <h5 style="font-weight:600;">Quick Links</h5>
+        <ul class="list-unstyled" style="font-size:0.9rem;">
+          <li><a href="http://localhost/project%20Hometech/index.php" style="color:#333;text-decoration:none;">Home</a></li>
+          <li><a href="http://localhost/project%20Hometech/products.php" style="color:#333;text-decoration:none;">Products</a></li>
+          <li><a href="http://localhost/project%20Hometech/deals.php" style="color:#333;text-decoration:none;">Deals</a></li>
+          <li><a href="http://localhost/project%20Hometech/services.php" style="color:#333;text-decoration:none;">Services</a></li>
+          <li><a href="http://localhost/project%20Hometech/contact.php" style="color:#333;text-decoration:none;">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h5 style="font-weight:600;">Follow Us</h5>
+        <p style="font-size:0.9rem;">Stay up to date with our latest offers and products.</p>
+        <div>
+          <a href="http://localhost/project%20Hometech/#" style="margin-right:10px;"><img src="./index_files/icons8-facebook-48.png" alt="Facebook" style="width:24px;"></a>
+          <a href="http://localhost/project%20Hometech/#" style="margin-right:10px;"><img src="./index_files/twitter.png" alt="Twitter" style="width:24px;"></a>
+          <a href="http://localhost/project%20Hometech/#" style="margin-right:10px;"><img src="./index_files/instagram.png" alt="Instagram" style="width:24px;"></a>
+        </div>
+      </div>
+       <div class="col-md-3">
+        <h5 style="font-weight:600;">Newsletter</h5>
+        <p style="font-size:0.9rem;">Subscribe to our newsletter to get our latest news.</p>
+        <form action="http://localhost/project%20Hometech/#" method="post">
+          <div class="input-group mb-3">
+            <input type="email" class="form-control" placeholder="Your Email" style="font-size:0.9rem;" fdprocessedid="asz4l">
+            <button class="btn btn-primary" type="submit" style="background:#2874f0;border-color:#2874f0;" fdprocessedid="v3n1ii">Subscribe</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <hr style="margin:30px 0;">
+    <div class="text-center" style="font-size:0.85rem;">
+      <p>© 2025 HOMETECH. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+
+<span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span></body></html>
